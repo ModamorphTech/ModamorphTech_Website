@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modamorph Tech Design System - Premium AI Startup Theme
+All colors MUST be HSL. Modern, futuristic color palette with deep blues, vibrant purples, and electric accents.
+*/
+
+@layer base {
+  :root {
+    /* Background & Surface Colors */
+    --background: 220 20% 2%;
+    --background-alt: 220 18% 5%;
+    --foreground: 210 40% 98%;
+
+    /* Card & Panel Colors */
+    --card: 220 15% 8%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 220 15% 12%;
+
+    /* Popover Colors */
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary Brand Colors - Deep Blue */
+    --primary: 220 80% 25%;
+    --primary-light: 220 70% 35%;
+    --primary-dark: 220 90% 15%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary Colors - Vibrant Purple */
+    --secondary: 270 60% 35%;
+    --secondary-light: 270 50% 45%;
+    --secondary-dark: 270 70% 25%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Accent Colors - Electric Cyan */
+    --accent: 180 100% 50%;
+    --accent-light: 180 100% 60%;
+    --accent-dark: 180 100% 40%;
+    --accent-foreground: 220 20% 2%;
+
+    /* Muted Colors */
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Success, Warning, Destructive */
+    --success: 140 60% 50%;
+    --warning: 45 90% 60%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Border & Input */
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 180 100% 50%;
+
+    /* Glass Effect */
+    --glass-bg: 220 15% 8% / 0.8;
+    --glass-border: 210 40% 98% / 0.1;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 80% 25%), hsl(270 60% 35%));
+    --gradient-secondary: linear-gradient(135deg, hsl(270 60% 35%), hsl(180 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 20% 2%), hsl(220 80% 25% / 0.3), hsl(270 60% 35% / 0.2));
+    --gradient-card: linear-gradient(135deg, hsl(220 15% 8% / 0.9), hsl(220 15% 12% / 0.9));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(220 20% 2% / 0.1);
+    --shadow-md: 0 4px 6px hsl(220 20% 2% / 0.1), 0 2px 4px hsl(220 20% 2% / 0.06);
+    --shadow-lg: 0 10px 15px hsl(220 20% 2% / 0.1), 0 4px 6px hsl(220 20% 2% / 0.05);
+    --shadow-glow: 0 0 20px hsl(180 100% 50% / 0.3);
+    --shadow-purple: 0 0 30px hsl(270 60% 35% / 0.4);
+
+    /* Typography */
+    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Animation Timing */
+    --transition-fast: 0.15s ease-out;
+    --transition-normal: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  /* Glass Effect Components */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-lg border border-white/10 shadow-lg;
+  }
+
+  .glass-button {
+    @apply bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300;
+  }
+
+  /* Gradient Components */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* Text Gradients */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary-light to-secondary bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent;
+  }
+
+  /* Shadow Effects */
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-purple {
+    box-shadow: var(--shadow-purple);
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:translate-y-[-4px];
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Pulse Animation */
+  .pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(180 100% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(180 100% 50% / 0.6);
+    }
+  }
+
+  /* Typing Effect */
+  .typing-effect {
+    border-right: 2px solid hsl(var(--accent));
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: hsl(var(--accent)) }
+  }
+
+  /* Parallax Section */
+  .parallax {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* Smooth Scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-light;
+  }
+}
